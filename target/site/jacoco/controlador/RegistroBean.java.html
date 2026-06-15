@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">RegistroBean.java</span></div><h1>RegistroBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import dao.UsuarioDAO;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+import modelo.Usuario;
+import org.mindrot.jbcrypt.BCrypt;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import java.io.Serializable;
+
+@Named
+@ViewScoped
+public class RegistroBean implements Serializable {
+
+<span class="fc" id="L16">    private Usuario user = new Usuario();</span>
+    private UsuarioDAO usuarioDAO;
+
+<span class="fc" id="L19">    public RegistroBean() {</span>
+<span class="fc" id="L20">        this.usuarioDAO = new UsuarioDAO();</span>
+<span class="fc" id="L21">    }</span>
+
+<span class="fc" id="L23">    public RegistroBean(UsuarioDAO usuarioDAO) {</span>
+<span class="fc" id="L24">        this.usuarioDAO = usuarioDAO;</span>
+<span class="fc" id="L25">    }</span>
+
+    public boolean usernameDisponible(String username) {
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        return usuarioDAO.buscarPorUsername(username) == null;</span>
+    }
+
+    public boolean emailDisponible(String email) {
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        return usuarioDAO.buscarPorEmail(email) == null;</span>
+    }
+
+    public String hashPassword(String raw) {
+<span class="fc" id="L36">        return BCrypt.hashpw(raw, BCrypt.gensalt());</span>
+    }
+
+    public boolean procesarRegistro(Usuario usuario) {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (!usernameDisponible(usuario.getUsername())) {</span>
+<span class="fc" id="L41">            return false;</span>
+        }
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (!emailDisponible(usuario.getEmail())) {</span>
+<span class="fc" id="L44">            return false;</span>
+        }
+<span class="fc" id="L46">        usuario.setPassword(hashPassword(usuario.getPassword()));</span>
+<span class="fc" id="L47">        usuario.setRole(&quot;USER&quot;);</span>
+<span class="fc" id="L48">        usuarioDAO.save(usuario);</span>
+<span class="fc" id="L49">        return true;</span>
+    }
+
+    public FacesMessage crearMensajeError() {
+<span class="fc" id="L53">        return new FacesMessage(</span>
+                FacesMessage.SEVERITY_ERROR,
+                &quot;Error de registro&quot;,
+                &quot;Usuario o correo ya registrado.&quot;);
+    }
+
+    public FacesMessage crearMensajeExito() {
+<span class="fc" id="L60">        return new FacesMessage(</span>
+                FacesMessage.SEVERITY_INFO,
+                &quot;Registro exitoso&quot;,
+                &quot;Ahora puedes iniciar sesion&quot;);
+    }
+
+    public String registro() {
+<span class="nc" id="L67">        boolean exitoso = procesarRegistro(user);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (!exitoso) {</span>
+<span class="nc" id="L69">            FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L70">                    .addMessage(null, crearMensajeError());</span>
+<span class="nc" id="L71">            return null;</span>
+        }
+<span class="nc" id="L73">        FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L74">                .addMessage(null, crearMensajeExito());</span>
+<span class="nc" id="L75">        return &quot;login.xhtml?faces-redirect=true&quot;;</span>
+    }
+
+    public Usuario getUser() {
+<span class="fc" id="L79">        return user;</span>
+    }
+
+    public void setUser(Usuario user) {
+<span class="fc" id="L83">        this.user = user;</span>
+<span class="fc" id="L84">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

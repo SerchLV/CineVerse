@@ -1,0 +1,355 @@
+body{
+    background-color:#0d1117;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#111827;
+
+    padding:20px 40px;
+
+    position:sticky;
+    top:0;
+
+    z-index:1000;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#e50914;
+}
+
+.container {
+    padding: 20px;
+}
+
+.movie-card {
+    background-color: #1f1f1f;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+.movie-image {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.movie-title{
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    padding:10px;
+
+    text-align:center;
+}
+
+.movie-description{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    font-size:14px;
+
+    height:90px;
+
+    overflow:hidden;
+}
+
+.button{
+
+    background:#e50914;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:8px 12px;
+
+    font-size:13px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.button:hover{
+
+    background:#ff1f2f;
+
+    transform:scale(1.05);
+
+}
+.movie-card{
+
+    width:220px;
+
+    background:#161b22;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    transition:.3s;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.3);
+
+}
+
+.movie-card:hover{
+
+    transform:translateY(-8px) scale(1.03);
+
+    box-shadow:
+        0 10px 25px rgba(229,9,20,.3);
+
+}
+.movie-image{
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.movies-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+}
+.search-bar{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:30px;
+
+}
+.ui-inputfield{
+
+    background:#1f2937 !important;
+
+    border:none !important;
+
+    color:white !important;
+
+}
+
+.hero-movie{
+
+    height:500px;
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+/* PAGINA DETALLE */
+
+.detalle-page{
+
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:40px;
+
+}
+
+.detalle-card{
+
+    display:flex;
+
+    gap:50px;
+
+    background:#161b22;
+
+    border-radius:25px;
+
+    padding:30px;
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,.5);
+
+}
+
+.poster{
+
+    width:350px;
+    min-width:350px;
+
+}
+.poster img{
+
+    width:100%;
+    height:525px;
+
+    object-fit:contain;
+    background:#111;
+    object-position:center;
+
+    border-radius:20px;
+
+    display:block;
+
+    box-shadow:0 0 25px rgba(229,9,20,.4);
+
+}
+
+.info{
+
+    flex:1;
+
+}
+
+.info h1{
+
+    font-size:55px;
+
+    color:#e50914;
+
+    margin-top:0;
+
+}
+
+.info-tags{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.info-tags span{
+
+    background:#222b36;
+
+    padding:10px 15px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+}
+
+.info-box{
+
+    background:#1f2937;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+}
+
+.info-box p{
+
+    margin:10px 0;
+
+    font-size:16px;
+
+}
+
+.sinopsis-box{
+
+    background:#1f2937;
+
+    padding:25px;
+
+    border-radius:15px;
+
+}
+
+.sinopsis-box h2{
+
+    color:#e50914;
+
+    margin-top:0;
+
+}
+
+.sinopsis-box p{
+
+    line-height:1.8;
+
+    color:#d1d5db;
+
+}
+
+.trailer-box{
+
+    margin-top:40px;
+
+    background:#161b22;
+
+    padding:30px;
+
+    border-radius:25px;
+
+}
+
+.trailer-box h2{
+
+    color:#e50914;
+
+    margin-bottom:20px;
+
+}
+
+.trailer-box iframe{
+
+    border:none;
+
+    border-radius:20px;
+
+}
+
+/* BOTONES DE IDIOMA */
+.idioma-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 5px 20px;
+    background-color: #0a0a0a;
+}
+
+.btn-idioma {
+    background: transparent;
+    color: #ccc;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-idioma:hover {
+    border-color: #e50914;
+    color: white;
+}
+
+.btn-idioma.activo {
+    border-color: #e50914;
+    color: #e50914;
+    font-weight: bold;
+}

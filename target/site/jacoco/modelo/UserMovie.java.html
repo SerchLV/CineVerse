@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserMovie.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">modelo</a> &gt; <span class="el_source">UserMovie.java</span></div><h1>UserMovie.java</h1><pre class="source lang-java linenums">package modelo;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;usuario_pelicula&quot;)
+public class UserMovie {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = &quot;usuario_id&quot;, nullable = false)
+    private Usuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = &quot;pelicula_id&quot;, nullable = false)
+    private Movie pelicula;
+
+    private boolean vista;
+
+    private boolean favorita;
+
+    private boolean liked;
+
+    private boolean disliked;
+
+    private boolean watchlist;
+
+<span class="fc" id="L31">    public UserMovie() {// NOSONAR</span>
+<span class="fc" id="L32">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L35">        return id;</span>
+    }
+
+    public Usuario getUsuario() {
+<span class="fc" id="L39">        return usuario;</span>
+    }
+
+    public void setUsuario(Usuario usuario) {
+<span class="fc" id="L43">        this.usuario = usuario;</span>
+<span class="fc" id="L44">    }</span>
+
+    public Movie getPelicula() {
+<span class="fc" id="L47">        return pelicula;</span>
+    }
+
+    public void setPelicula(Movie pelicula) {
+<span class="fc" id="L51">        this.pelicula = pelicula;</span>
+<span class="fc" id="L52">    }</span>
+
+    public boolean isVista() {
+<span class="fc" id="L55">        return vista;</span>
+    }
+
+    public void setVista(boolean vista) {
+<span class="fc" id="L59">        this.vista = vista;</span>
+<span class="fc" id="L60">    }</span>
+
+    public boolean isFavorita() {
+<span class="fc" id="L63">        return favorita;</span>
+    }
+
+    public void setFavorita(boolean favorita) {
+<span class="fc" id="L67">        this.favorita = favorita;</span>
+<span class="fc" id="L68">    }</span>
+
+    public boolean isLiked() {
+<span class="fc" id="L71">        return liked;</span>
+    }
+
+    public void setLiked(boolean liked) {
+<span class="fc" id="L75">        this.liked = liked;</span>
+<span class="fc" id="L76">    }</span>
+
+    public boolean isDisliked() {
+<span class="fc" id="L79">        return disliked;</span>
+    }
+
+    public void setDisliked(boolean disliked) {
+<span class="fc" id="L83">        this.disliked = disliked;</span>
+<span class="fc" id="L84">    }</span>
+
+    public boolean isWatchlist() {
+<span class="fc" id="L87">        return watchlist;</span>
+    }
+
+    public void setWatchlist(boolean watchlist) {
+<span class="fc" id="L91">        this.watchlist = watchlist;</span>
+<span class="fc" id="L92">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

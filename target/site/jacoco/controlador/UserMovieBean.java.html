@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserMovieBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">UserMovieBean.java</span></div><h1>UserMovieBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import dao.MovieDAO;
+import dao.UserMovieDAO;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import modelo.Movie;
+import modelo.UserMovie;
+import modelo.Usuario;
+import java.io.Serializable;
+
+@Named
+@ViewScoped
+// PATRON FACADE: centraliza y simplifica operaciones entre MovieDAO y UserMovieDAO
+public class UserMovieBean implements Serializable {
+
+    private UserMovieDAO userMovieDAO;
+    private MovieDAO movieDAO;
+
+    @Inject
+    private SesionBean sesionBean;
+
+<span class="nc" id="L24">    public UserMovieBean() {</span>
+<span class="nc" id="L25">        this.userMovieDAO = new UserMovieDAO();</span>
+<span class="nc" id="L26">        this.movieDAO = new MovieDAO();</span>
+<span class="nc" id="L27">    }</span>
+
+    // Pruebas
+<span class="fc" id="L30">    public UserMovieBean(UserMovieDAO userMovieDAO, MovieDAO movieDAO, SesionBean sesionBean) {</span>
+<span class="fc" id="L31">        this.userMovieDAO = userMovieDAO;</span>
+<span class="fc" id="L32">        this.movieDAO = movieDAO;</span>
+<span class="fc" id="L33">        this.sesionBean = sesionBean;</span>
+<span class="fc" id="L34">    }</span>
+
+    // FACADE: oculta la complejidad de coordinar dos DAOs
+    private UserMovie obtenerOCrear(Long movieId) {
+<span class="fc" id="L38">        Usuario usuario = sesionBean.getUsuario();</span>
+<span class="fc" id="L39">        UserMovie existing = userMovieDAO</span>
+<span class="fc" id="L40">                .encontrarPorUsuarioYPelicula(usuario.getId(), movieId);</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (existing != null) {</span>
+<span class="fc" id="L42">            return existing;</span>
+        }
+<span class="fc" id="L44">        Movie movie = movieDAO.findById(movieId);</span>
+<span class="fc" id="L45">        UserMovie nuevo = new UserMovie();</span>
+<span class="fc" id="L46">        nuevo.setUsuario(usuario);</span>
+<span class="fc" id="L47">        nuevo.setPelicula(movie);</span>
+<span class="fc" id="L48">        return nuevo;</span>
+    }
+
+    public void marcarFavorita(Long movieId) {
+<span class="fc" id="L52">        UserMovie um = obtenerOCrear(movieId);</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        um.setFavorita(!um.isFavorita());</span>
+<span class="fc" id="L54">        userMovieDAO.saveOrUpdate(um);</span>
+<span class="fc" id="L55">    }</span>
+
+    public void marcarVista(Long movieId) {
+<span class="fc" id="L58">        UserMovie um = obtenerOCrear(movieId);</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        um.setVista(!um.isVista());</span>
+<span class="fc" id="L60">        userMovieDAO.saveOrUpdate(um);</span>
+<span class="fc" id="L61">    }</span>
+
+    public void marcarLike(Long movieId) {
+<span class="fc" id="L64">        UserMovie um = obtenerOCrear(movieId);</span>
+<span class="fc" id="L65">        um.setLiked(true);</span>
+<span class="fc" id="L66">        um.setDisliked(false);</span>
+<span class="fc" id="L67">        userMovieDAO.saveOrUpdate(um);</span>
+<span class="fc" id="L68">    }</span>
+
+    public void marcarDislike(Long movieId) {
+<span class="fc" id="L71">        UserMovie um = obtenerOCrear(movieId);</span>
+<span class="fc" id="L72">        um.setDisliked(true);</span>
+<span class="fc" id="L73">        um.setLiked(false);</span>
+<span class="fc" id="L74">        userMovieDAO.saveOrUpdate(um);</span>
+<span class="fc" id="L75">    }</span>
+
+    public void marcarWatchlist(Long movieId) {
+<span class="fc" id="L78">        UserMovie um = obtenerOCrear(movieId);</span>
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">        um.setWatchlist(!um.isWatchlist());</span>
+<span class="fc" id="L80">        userMovieDAO.saveOrUpdate(um);</span>
+<span class="fc" id="L81">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

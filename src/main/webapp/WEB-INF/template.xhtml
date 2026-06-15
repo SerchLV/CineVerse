@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+
+    <h:head>
+        <title><ui:insert name="titulo">CineVerse</ui:insert></title>
+        <h:outputStylesheet library="css" name="style.css"/>
+        <ui:insert name="estilos"/>
+    </h:head>
+
+    <h:body>
+
+        <f:event type="preRenderView" listener="#{idiomaBean.aplicarLocale}"/>
+
+        <div class="idioma-bar">
+            <h:form id="formIdioma">
+                <p:commandButton
+                    value="🇲🇽 ES"
+                    action="#{idiomaBean.cambiarIdioma('es')}"
+                    update="@all"
+                    styleClass="btn-idioma #{idiomaBean.idioma == 'es' ? 'activo' : ''}"/>
+
+                <p:commandButton
+                    value="🇺🇸 EN"
+                    action="#{idiomaBean.cambiarIdioma('en')}"
+                    update="@all"
+                    styleClass="btn-idioma #{idiomaBean.idioma == 'en' ? 'activo' : ''}"/>
+
+                <p:commandButton
+                    value="🇧🇷 PT"
+                    action="#{idiomaBean.cambiarIdioma('pt')}"
+                    update="@all"
+                    styleClass="btn-idioma #{idiomaBean.idioma == 'pt' ? 'activo' : ''}"/>
+            </h:form>
+        </div>
+
+
+        <ui:insert name="navbar">
+            <div class="navbar">
+                🎬 CineVerse
+            </div>
+        </ui:insert>
+
+
+        <ui:insert name="contenido"/>
+
+    </h:body>
+</html>

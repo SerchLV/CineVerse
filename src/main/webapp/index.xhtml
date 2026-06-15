@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+    <head><title>CineVerse</title></head>
+
+    <ui:composition template="/WEB-INF/template.xhtml">
+        <ui:define name="titulo">CineVerse</ui:define>
+        <ui:define name="estilos">
+            <style>
+                .hero {
+                    text-align: center;
+                    padding: 80px 20px;
+                    background: linear-gradient(to bottom, #000, #1a0000);
+                }
+                .hero h1 {
+                    font-size: 60px;
+                    color: red;
+                    margin-bottom: 10px;
+                    letter-spacing: 4px;
+                }
+                .hero p {
+                    font-size: 20px;
+                    color: #ccc;
+                    margin-bottom: 40px;
+                }
+                .hero-buttons a {
+                    display: inline-block;
+                    margin: 10px;
+                    padding: 14px 35px;
+                    border-radius: 5px;
+                    font-size: 16px;
+                    text-decoration: none;
+                    font-weight: bold;
+                }
+                .btn-login {
+                    background-color: red;
+                    color: white;
+                }
+                .btn-registro {
+                    background-color: transparent;
+                    color: white;
+                    border: 2px solid white;
+                }
+                .btn-login:hover {
+                    background-color: darkred;
+                }
+                .btn-registro:hover {
+                    background-color: rgba(255,255,255,0.1);
+                }
+                .features {
+                    display: flex;
+                    justify-content: center;
+                    gap: 40px;
+                    flex-wrap: wrap;
+                    padding: 50px 20px;
+                    background-color: #1a1a1a;
+                }
+                .feature-card {
+                    text-align: center;
+                    max-width: 200px;
+                }
+                .feature-card .icon {
+                    font-size: 40px;
+                    margin-bottom: 15px;
+                }
+                .feature-card h3 {
+                    color: red;
+                    margin-bottom: 8px;
+                }
+                .feature-card p {
+                    color: #aaa;
+                    font-size: 14px;
+                }
+            </style>
+        </ui:define>
+        <ui:define name="navbar">
+            <div class="navbar">#{msgs['app.nombre']}</div>
+        </ui:define>
+        <ui:define name="contenido">
+            <div class="hero">
+                <h1>#{msgs['app.nombre']}</h1>
+                <p>#{msgs['app.index.slogan']}</p>
+                <div class="hero-buttons">
+                    <a href="login.xhtml" class="btn-login">#{msgs['app.login.boton']}</a>
+                    <a href="registro.xhtml" class="btn-registro">#{msgs['app.registro.boton']}</a>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="icon">❤️</div>
+                    <h3>#{msgs['app.perfil.favoritas']}</h3>
+                    <p>#{msgs['app.index.feature1.desc']}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✅</div>
+                    <h3>#{msgs['app.perfil.vistas']}</h3>
+                    <p>#{msgs['app.index.feature2.desc']}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔖</div>
+                    <h3>#{msgs['app.perfil.watchlist']}</h3>
+                    <p>#{msgs['app.index.feature3.desc']}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👍</div>
+                    <h3>#{msgs['app.perfil.likes']}</h3>
+                    <p>#{msgs['app.index.feature4.desc']}</p>
+                </div>
+            </div>
+        </ui:define>
+    </ui:composition>
+</html>

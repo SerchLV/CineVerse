@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: cineverse-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: cineverse
+      MYSQL_USER: cineverse
+      MYSQL_PASSWORD: "123"
+    ports:
+      - "3306:3306"
+    volumes:
+      - cineverse_data:/var/lib/mysql
+
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: cineverse-jenkins
+    restart: always
+    ports:
+      - "9090:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: cineverse-sonar
+    restart: always
+    ports:
+      - "9000:9000"
+    environment:
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+
+volumes:
+  cineverse_data:
+  jenkins_data:
+  sonar_data:

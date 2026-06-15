@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Movie.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">modelo</a> &gt; <span class="el_source">Movie.java</span></div><h1>Movie.java</h1><pre class="source lang-java linenums">package modelo;
+
+import java.util.List;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;peliculas&quot;)
+public class Movie {
+
+    @OneToMany(mappedBy = &quot;pelicula&quot;)
+    private List&lt;UserMovie&gt; usuarios;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String titulo;
+
+    private String genero;
+
+    private String director;
+
+    private Integer anio;
+
+    private String actores;
+
+    private String trailerUrl;
+
+    private String imagenUrl;
+
+    @Column(length = 3000)
+    private String descripcion;
+
+<span class="fc" id="L34">    public Movie() {// NOSONAR</span>
+<span class="fc" id="L35">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L38">        return id;</span>
+    }
+
+    public String getTitulo() {
+<span class="fc" id="L42">        return titulo;</span>
+    }
+
+    public void setTitulo(String titulo) {
+<span class="fc" id="L46">        this.titulo = titulo;</span>
+<span class="fc" id="L47">    }</span>
+
+    public String getGenero() {
+<span class="fc" id="L50">        return genero;</span>
+    }
+
+    public void setGenero(String genero) {
+<span class="fc" id="L54">        this.genero = genero;</span>
+<span class="fc" id="L55">    }</span>
+
+    public String getDirector() {
+<span class="fc" id="L58">        return director;</span>
+    }
+
+    public void setDirector(String director) {
+<span class="fc" id="L62">        this.director = director;</span>
+<span class="fc" id="L63">    }</span>
+
+    public Integer getAnio() {
+<span class="fc" id="L66">        return anio;</span>
+    }
+
+    public void setAnio(Integer anio) {
+<span class="fc" id="L70">        this.anio = anio;</span>
+<span class="fc" id="L71">    }</span>
+
+    public String getActores() {
+<span class="fc" id="L74">        return actores;</span>
+    }
+
+    public void setActores(String actores) {
+<span class="fc" id="L78">        this.actores = actores;</span>
+<span class="fc" id="L79">    }</span>
+
+    public String getTrailerUrl() {
+<span class="fc" id="L82">        return trailerUrl;</span>
+    }
+
+    public void setTrailerUrl(String trailerUrl) {
+<span class="fc" id="L86">        this.trailerUrl = trailerUrl;</span>
+<span class="fc" id="L87">    }</span>
+
+    public String getImagenUrl() {
+<span class="fc" id="L90">        return imagenUrl;</span>
+    }
+
+    public void setImagenUrl(String imagenUrl) {
+<span class="fc" id="L94">        this.imagenUrl = imagenUrl;</span>
+<span class="fc" id="L95">    }</span>
+
+    public String getDescripcion() {
+<span class="fc" id="L98">        return descripcion;</span>
+    }
+
+    public void setDescripcion(String descripcion) {
+<span class="fc" id="L102">        this.descripcion = descripcion;</span>
+<span class="fc" id="L103">    }</span>
+
+    public List&lt;UserMovie&gt; getUsuarios() {
+<span class="fc" id="L106">        return usuarios;</span>
+    }
+
+    public void setUsuarios(List&lt;UserMovie&gt; usuarios) {
+<span class="fc" id="L110">        this.usuarios = usuarios;</span>
+<span class="fc" id="L111">    }</span>
+
+    public String getTrailerEmbedUrl() {
+
+<span class="fc bfc" id="L115" title="All 4 branches covered.">        if (trailerUrl == null || trailerUrl.isEmpty()) {</span>
+<span class="fc" id="L116">            return &quot;&quot;;</span>
+        }
+
+<span class="fc bfc" id="L119" title="All 2 branches covered.">        if (trailerUrl.contains(&quot;youtube.com/embed/&quot;)) {</span>
+<span class="fc" id="L120">            return trailerUrl;</span>
+        }
+
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        if (trailerUrl.contains(&quot;watch?v=&quot;)) {</span>
+
+<span class="fc" id="L125">            String videoId</span>
+<span class="fc" id="L126">                    = trailerUrl.substring(</span>
+<span class="fc" id="L127">                            trailerUrl.indexOf(&quot;watch?v=&quot;) + 8</span>
+                    );
+
+<span class="fc" id="L130">            int amp = videoId.indexOf(&quot;&amp;&quot;);</span>
+
+<span class="fc bfc" id="L132" title="All 2 branches covered.">            if (amp != -1) {</span>
+<span class="fc" id="L133">                videoId = videoId.substring(0, amp);</span>
+            }
+
+<span class="fc" id="L136">            return &quot;https://www.youtube.com/embed/&quot; + videoId;</span>
+        }
+
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        if (trailerUrl.contains(&quot;youtu.be/&quot;)) {</span>
+
+<span class="fc" id="L141">            String videoId</span>
+<span class="fc" id="L142">                    = trailerUrl.substring(</span>
+<span class="fc" id="L143">                            trailerUrl.lastIndexOf(&quot;/&quot;) + 1</span>
+                    );
+
+<span class="fc" id="L146">            int question = videoId.indexOf(&quot;?&quot;);</span>
+
+<span class="fc bfc" id="L148" title="All 2 branches covered.">            if (question != -1) {</span>
+<span class="fc" id="L149">                videoId = videoId.substring(0, question);</span>
+            }
+
+<span class="fc" id="L152">            return &quot;https://www.youtube.com/embed/&quot; + videoId;</span>
+        }
+
+<span class="fc" id="L155">        return trailerUrl;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

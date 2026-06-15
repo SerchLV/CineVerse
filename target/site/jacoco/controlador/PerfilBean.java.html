@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PerfilBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">PerfilBean.java</span></div><h1>PerfilBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import dao.UserMovieDAO;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import modelo.UserMovie;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+@Named
+@ViewScoped
+public class PerfilBean implements Serializable {
+
+    private List&lt;UserMovie&gt; favoritas;
+    private List&lt;UserMovie&gt; likes;
+    private List&lt;UserMovie&gt; dislikes;
+    private List&lt;UserMovie&gt; vistas;
+    private List&lt;UserMovie&gt; watchlist;
+
+    @Inject
+    private SesionBean sesionBean;
+
+    private UserMovieDAO dao;
+
+<span class="nc" id="L28">    public PerfilBean() {</span>
+<span class="nc" id="L29">        this.dao = new UserMovieDAO();</span>
+<span class="nc" id="L30">    }</span>
+
+    // pruebas
+<span class="fc" id="L33">    public PerfilBean(UserMovieDAO dao, SesionBean sesionBean) {</span>
+<span class="fc" id="L34">        this.dao = dao;</span>
+<span class="fc" id="L35">        this.sesionBean = sesionBean;</span>
+<span class="fc" id="L36">    }</span>
+
+    @PostConstruct
+    public void init() {
+<span class="fc" id="L40">        favoritas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L41">        likes = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L42">        dislikes = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L43">        vistas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L44">        watchlist = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L46">        List&lt;UserMovie&gt; registros</span>
+<span class="fc" id="L47">                = dao.obtenerPorUsuario(</span>
+<span class="fc" id="L48">                        sesionBean.getUsuario().getId()</span>
+                );
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        for (UserMovie um : registros) {</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">            if (um.isFavorita()) {</span>
+<span class="fc" id="L53">                favoritas.add(um);</span>
+            }
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            if (um.isLiked()) {</span>
+<span class="fc" id="L56">                likes.add(um);</span>
+            }
+<span class="fc bfc" id="L58" title="All 2 branches covered.">            if (um.isDisliked()) {</span>
+<span class="fc" id="L59">                dislikes.add(um);</span>
+            }
+<span class="fc bfc" id="L61" title="All 2 branches covered.">            if (um.isVista()) {</span>
+<span class="fc" id="L62">                vistas.add(um);</span>
+            }
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (um.isWatchlist()) {</span>
+<span class="fc" id="L65">                watchlist.add(um);</span>
+            }
+<span class="fc" id="L67">        }</span>
+<span class="fc" id="L68">    }</span>
+
+    public List&lt;UserMovie&gt; getFavoritas() {
+<span class="fc" id="L71">        return favoritas;</span>
+    }
+
+    public List&lt;UserMovie&gt; getLikes() {
+<span class="fc" id="L75">        return likes;</span>
+    }
+
+    public List&lt;UserMovie&gt; getDislikes() {
+<span class="fc" id="L79">        return dislikes;</span>
+    }
+
+    public List&lt;UserMovie&gt; getVistas() {
+<span class="fc" id="L83">        return vistas;</span>
+    }
+
+    public List&lt;UserMovie&gt; getWatchlist() {
+<span class="fc" id="L87">        return watchlist;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

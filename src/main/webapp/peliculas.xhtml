@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+    <head><title>CineVerse</title></head>
+
+    <ui:composition template="/WEB-INF/template.xhtml">
+
+        <ui:define name="titulo">CineVerse - Catálogo</ui:define>
+
+        <ui:define name="navbar">
+            <div class="navbar">
+                🎬 CineVerse &#160;&#160;
+                <span style="font-size:14px; font-weight:normal;">
+                    Que hay, #{sesionBean.usuario.username}
+                </span>
+                <a href="miPerfil.xhtml" class="button" style="text-decoration:none; margin-left:10px;">
+                    #{msgs['app.navbar.perfil']}
+                </a>
+                <span style="float:right;">
+                    <h:form style="display:inline;">
+                        <p:commandButton value="#{msgs['app.navbar.cerrarSesion']}"
+                                         action="#{sesionBean.logout()}"
+                                         styleClass="button"/>
+                    </h:form>
+                </span>
+            </div>
+        </ui:define>
+
+        <ui:define name="contenido">
+
+            <f:metadata>
+                <f:viewAction action="#{seguridadBean.verificarSesion()}"/>
+            </f:metadata>
+
+            <div class="container">
+
+                <p:messages showDetail="true" closable="true"/>
+
+                <h:panelGroup rendered="#{sesionBean.usuario.role == 'ADMIN'}">
+                    <h:form id="formAgregar">
+                        <p:panel header="#{msgs['app.admin.agregar']}" style="margin-bottom:30px;">
+
+                            <p:inputText id="titulo"
+                                         value="#{movieBean.movie.titulo}"
+                                         placeholder="#{msgs['app.admin.placeholder.titulo']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         required="true"
+                                         requiredMessage="#{msgs['app.admin.error.titulo']}"
+                                         validatorMessage="#{msgs['app.admin.valid.titulo']}">
+                                <f:validateLength minimum="2" maximum="100"/>
+                            </p:inputText>
+                            <p:message for="titulo" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="genero"
+                                         value="#{movieBean.movie.genero}"
+                                         placeholder="#{msgs['app.admin.placeholder.genero']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         required="true"
+                                         requiredMessage="#{msgs['app.admin.error.genero']}"
+                                         validatorMessage="#{msgs['app.admin.valid.genero']}">
+                                <f:validateLength minimum="2" maximum="50"/>
+                            </p:inputText>
+                            <p:message for="genero" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="director"
+                                         value="#{movieBean.movie.director}"
+                                         placeholder="#{msgs['app.admin.placeholder.director']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         required="true"
+                                         requiredMessage="#{msgs['app.admin.error.director']}"
+                                         validatorMessage="#{msgs['app.admin.valid.director']}">
+                                <f:validateLength minimum="2" maximum="100"/>
+                            </p:inputText>
+                            <p:message for="director" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="anio"
+                                         value="#{movieBean.movie.anio}"
+                                         placeholder="#{msgs['app.admin.placeholder.anio']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         required="true"
+                                         requiredMessage="#{msgs['app.admin.error.anio']}"
+                                         validatorMessage="#{msgs['app.admin.valid.anio']}">
+                                <f:validateLongRange minimum="1888" maximum="2100"/>
+                            </p:inputText>
+                            <p:message for="anio" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="actores"
+                                         value="#{movieBean.movie.actores}"
+                                         placeholder="#{msgs['app.admin.placeholder.actores']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         validatorMessage="#{msgs['app.admin.valid.actores']}">
+                                <f:validateLength maximum="300"/>
+                            </p:inputText>
+                            <p:message for="actores" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="imagenUrl"
+                                         value="#{movieBean.movie.imagenUrl}"
+                                         placeholder="#{msgs['app.admin.placeholder.imagen']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         validatorMessage="#{msgs['app.admin.valid.url']}">
+                                <f:validateRegex pattern="^https?://.+"/>
+                            </p:inputText>
+                            <p:message for="imagenUrl" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputText id="trailerUrl"
+                                         value="#{movieBean.movie.trailerUrl}"
+                                         placeholder="#{msgs['app.admin.placeholder.trailer']}"
+                                         style="width:100%; margin-bottom:5px;"
+                                         validatorMessage="#{msgs['app.admin.valid.url']}">
+                                <f:validateRegex pattern="^https?://.+"/>
+                            </p:inputText>
+                            <p:message for="trailerUrl" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:inputTextarea id="descripcion"
+                                             value="#{movieBean.movie.descripcion}"
+                                             rows="4"
+                                             style="width:100%; margin-bottom:5px;"
+                                             validatorMessage="#{msgs['app.admin.valid.descripcion']}">
+                                <f:validateLength maximum="3000"/>
+                            </p:inputTextarea>
+                            <p:message for="descripcion" style="color:#ff4444; font-size:12px;"/>
+                            <br/>
+
+                            <p:commandButton value="#{msgs['app.admin.guardar']}"
+                                             action="#{movieBean.save()}"
+                                             rendered="#{!movieBean.editing}"
+                                             update=":formAgregar :listaPeliculas"
+                                             styleClass="button"/>
+
+                            <p:commandButton value="#{msgs['app.admin.actualizar']}"
+                                             action="#{movieBean.updateMovie()}"
+                                             rendered="#{movieBean.editing}"
+                                             update=":formAgregar :listaPeliculas"
+                                             styleClass="button"/>
+
+                        </p:panel>
+                    </h:form>
+                </h:panelGroup>
+
+                <h2>🎥 #{msgs['app.catalogo.titulo']}</h2>
+
+                <h:form id="formBusqueda">
+                    <div style="margin-bottom:20px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <p:inputText value="#{movieBean.busqueda}"
+                                     placeholder="#{msgs['app.catalogo.buscar']}"
+                                     style="width:250px"/>
+                        <p:commandButton value="#{msgs['app.busqueda.botonBuscar']}"
+                                         action="#{movieBean.buscar()}"
+                                         update=":listaPeliculas"
+                                         styleClass="button"/>
+                        <p:inputText value="#{movieBean.generoBusqueda}"
+                                     placeholder="#{msgs['app.catalogo.filtrar']}"
+                                     style="width:250px"/>
+                        <p:commandButton value="#{msgs['app.busqueda.botonFiltrar']}"
+                                         action="#{movieBean.filtrarGenero()}"
+                                         update=":listaPeliculas"
+                                         styleClass="button"/>
+                        <p:commandButton value="#{msgs['app.catalogo.todo']}"
+                                         action="#{movieBean.init()}"
+                                         update=":listaPeliculas"
+                                         styleClass="button"/>
+                    </div>
+                </h:form>
+
+                <h:form id="listaPeliculas">
+                    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                        <ui:repeat value="#{movieBean.movies}" var="m">
+                            <div class="movie-card">
+                                <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none;">
+                                    <f:param name="id" value="#{m.id}"/>
+                                    <img src="#{m.imagenUrl}"
+                                         class="movie-image"
+                                         onerror="this.src='https://via.placeholder.com/300x200?text=Sin+imagen'"/>
+                                    <div class="movie-title">#{m.titulo}</div>
+                                </h:link>
+                                <p><b>Género:</b> #{m.genero}</p>
+                                <p><b>Director:</b> #{m.director}</p>
+                                <p><b>Año:</b> #{m.anio}</p>
+                                <p><b>Actores:</b> #{m.actores}</p>
+                                <div class="movie-description">#{m.descripcion}</div>
+                                <br/>
+                                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;">
+                                    <p:commandButton value="❤️ #{msgs['app.catalogo.favorita']}"
+                                                     action="#{userMovieBean.marcarFavorita(m.id)}"
+                                                     update="listaPeliculas"
+                                                     styleClass="button"/>
+                                    <p:commandButton value="✅ #{msgs['app.catalogo.vista']}"
+                                                     action="#{userMovieBean.marcarVista(m.id)}"
+                                                     update="listaPeliculas"
+                                                     styleClass="button"/>
+                                    <p:commandButton value="👍 #{msgs['app.catalogo.like']}"
+                                                     action="#{userMovieBean.marcarLike(m.id)}"
+                                                     update="listaPeliculas"
+                                                     styleClass="button"/>
+                                    <p:commandButton value="👎 #{msgs['app.catalogo.dislike']}"
+                                                     action="#{userMovieBean.marcarDislike(m.id)}"
+                                                     update="listaPeliculas"
+                                                     styleClass="button"/>
+                                    <p:commandButton value="🔖 #{msgs['app.catalogo.watchlist']}"
+                                                     action="#{userMovieBean.marcarWatchlist(m.id)}"
+                                                     update="listaPeliculas"
+                                                     styleClass="button"/>
+                                </div>
+                                <br/>
+                                <a href="#{m.trailerUrl}" target="_blank" class="button"
+                                   style="display:inline-block; text-decoration:none; margin-top:5px;">
+                                    ▶ #{msgs['app.catalogo.trailer']}
+                                </a>
+                                <br/><br/>
+                                <h:panelGroup rendered="#{sesionBean.usuario.role == 'ADMIN'}">
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                        <p:commandButton value="✏️ #{msgs['app.catalogo.editar']}"
+                                                         action="#{movieBean.editMovie(m)}"
+                                                         update=":formAgregar"
+                                                         styleClass="button"/>
+                                        <p:commandButton value="🗑 #{msgs['app.catalogo.eliminar']}"
+                                                         action="#{movieBean.deleteMovie(m.id)}"
+                                                         update=":listaPeliculas"
+                                                         styleClass="button"
+                                                         onclick="return confirm#{msgs['app.catalogo.editar']}"/>
+                                    </div>
+                                </h:panelGroup>
+                            </div>
+                        </ui:repeat>
+                    </div>
+                </h:form>
+
+            </div>
+        </ui:define>
+
+    </ui:composition>
+</html>

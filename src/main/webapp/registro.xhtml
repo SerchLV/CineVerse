@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+    <head><title>CineVerse</title></head>
+    <ui:composition template="/WEB-INF/template.xhtml">
+
+        <ui:define name="titulo">CineVerse - Registro</ui:define>
+
+        <ui:define name="estilos">
+            <style>
+                .auth-container {
+                    max-width: 400px;
+                    margin: 80px auto;
+                    background-color: #1f1f1f;
+                    border-radius: 10px;
+                    padding: 40px;
+                }
+                .auth-container h2 {
+                    color: red;
+                    text-align: center;
+                    margin-bottom: 30px;
+                    font-size: 28px;
+                }
+                .campo {
+                    margin-bottom: 20px;
+                }
+                .campo label {
+                    display: block;
+                    margin-bottom: 6px;
+                    color: #ccc;
+                    font-size: 14px;
+                }
+                .auth-footer {
+                    text-align: center;
+                    margin-top: 20px;
+                    color: #aaa;
+                    font-size: 14px;
+                }
+                .auth-footer a {
+                    color: red;
+                    text-decoration: none;
+                }
+            </style>
+        </ui:define>
+
+        <ui:define name="navbar">
+            <div class="navbar">CineVerse</div>
+        </ui:define>
+
+        <ui:define name="contenido">
+            <div class="auth-container">
+
+                <h2>#{msgs['app.registro.titulo']}</h2>
+
+                <p:messages showDetail="true" closable="true"/>
+
+                <h:form>
+
+                    <div class="campo">
+                        <label>#{msgs['app.registro.usuario']}</label>
+                        <p:inputText id="username"
+                                     value="#{registroBean.user.username}"
+                                     style="width:100%"
+                                     placeholder="#{msgs['app.registro.placeholder.usuario']}"
+                                     required="true"
+                                     requiredMessage="#{msgs['app.registro.required.usuario']}"
+                                     validatorMessage="#{msgs['app.registro.error.usuario']}">
+                            <f:validateLength minimum="4" maximum="20"/>
+                        </p:inputText>
+                        <p:message for="username" style="color:#ff4444; font-size:12px;"/>
+                    </div>
+
+                    <div class="campo">
+                        <label>#{msgs['app.registro.email']}</label>
+                        <p:inputText id="email"
+                                     value="#{registroBean.user.email}"
+                                     style="width:100%"
+                                     placeholder="tu@email.com"
+                                     required="true"
+                                     requiredMessage="#{msgs['app.registro.required.email']}"
+                                     validatorMessage="#{msgs['app.registro.error.email']}">
+                            <f:validateRegex pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"/>
+                        </p:inputText>
+                        <p:message for="email" style="color:#ff4444; font-size:12px;"/>
+                    </div>
+
+                    <div class="campo">
+                        <label>#{msgs['app.registro.password']}</label>
+                        <p:password value="#{registroBean.user.password}"
+                                    style="width:100%"
+                                    feedback="true"
+                                    placeholder="#{msgs['app.registro.placeholder.password']}"
+                                    required="true"
+                                    requiredMessage="#{msgs['app.registro.required.password']}"
+                                    validatorMessage="#{msgs['app.registro.error.password']}">
+                            <f:validateLength minimum="6"/>
+                        </p:password>
+                    </div>
+
+                    <p:messages id="messages" showDetail="true" closable="true"/>
+
+                    <p:commandButton value="#{msgs['app.registro.boton']}"
+                                     action="#{registroBean.registro()}"
+                                     update="@form messages"
+                                     styleClass="button"
+                                     style="width:100%; padding:12px;"/>
+
+                </h:form>
+
+                <div class="auth-footer">
+                    #{msgs['app.registro.footer']}
+                    <a href="login.xhtml">#{msgs['app.registro.link']}</a>
+                </div>
+            </div>
+        </ui:define>
+
+    </ui:composition>
+</html>

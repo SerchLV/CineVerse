@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      lang="#{idiomaBean.idioma}">
+    <head><title>CineVerse</title></head>
+    <ui:composition template="/WEB-INF/template.xhtml">
+
+        <ui:define name="titulo">#{mostrarPeliBean.pelicula.titulo}</ui:define>
+
+        <ui:define name="navbar">
+            <div class="navbar">
+                <span class="logo">Cineverse</span>
+                <a href="peliculas.xhtml" style="color:white; text-decoration:none;">
+                    #{msgs['app.pelicula.volver']}
+                </a>
+            </div>
+        </ui:define>
+
+        <ui:define name="contenido">
+            <f:metadata>
+                <f:viewParam name="id" value="#{mostrarPeliBean.id}"/>
+            </f:metadata>
+            <div class="detalle-page">
+                <div class="detalle-card">
+                    <div class="poster img">
+                        <img src="#{mostrarPeliBean.pelicula.imagenUrl}"
+                             style="width:350px; height:525px; object-fit:cover; border-radius:20px;"/>
+                    </div>
+                    <div class="info">
+                        <h1>#{mostrarPeliBean.pelicula.titulo}</h1>
+                        <div class="info-tags">
+                            <span>🎭 #{mostrarPeliBean.pelicula.genero}</span>
+                            <span>📅 #{mostrarPeliBean.pelicula.anio}</span>
+                        </div>
+                        <div class="info-box">
+                            <p><strong>#{msgs['app.pelicula.director']}:</strong> #{mostrarPeliBean.pelicula.director}</p>
+                            <p><strong>#{msgs['app.pelicula.actores']}:</strong> #{mostrarPeliBean.pelicula.actores}</p>
+                        </div>
+                        <div class="sinopsis-box">
+                            <h2>📖 #{msgs['app.pelicula.sinopsis']}</h2>
+                            <p>#{mostrarPeliBean.pelicula.descripcion}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="trailer-box">
+                    <h2>🎬#{msgs['app.pelicula.trailer']}</h2>
+                    <iframe width="100%" height="500"
+                            src="#{mostrarPeliBean.pelicula.trailerEmbedUrl}"
+                            allowfullscreen="allowfullscreen">
+                    </iframe>
+                </div>
+            </div>
+        </ui:define>
+
+    </ui:composition>
+</html>

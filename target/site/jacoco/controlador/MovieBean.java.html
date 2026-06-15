@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">MovieBean.java</span></div><h1>MovieBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import dao.MovieDAO;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Named;
+import modelo.Movie;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import java.io.Serializable;
+import java.util.List;
+
+@Named
+@ViewScoped
+public class MovieBean implements Serializable {
+
+    // PATRON STRATEGY - interfaz interna para búsquedas
+    private interface BusquedaStrategy {
+
+        List&lt;Movie&gt; buscar(String criterio);
+    }
+
+    // Estrategia concreta 1: búsqueda por título
+<span class="fc" id="L24">    private class BusquedaPorTitulo implements BusquedaStrategy {</span>
+
+        @Override
+        public List&lt;Movie&gt; buscar(String criterio) {
+<span class="fc" id="L28">            return dao.buscarPorTitulo(criterio);</span>
+        }
+    }
+
+    // Estrategia concreta 2: búsqueda por género
+<span class="fc" id="L33">    private class BusquedaPorGenero implements BusquedaStrategy {</span>
+
+        @Override
+        public List&lt;Movie&gt; buscar(String criterio) {
+<span class="fc" id="L37">            return dao.buscarPorGenero(criterio);</span>
+        }
+    }
+
+<span class="fc" id="L41">    private Movie movie = new Movie();</span>
+    private List&lt;Movie&gt; movies;
+<span class="fc" id="L43">    private boolean editing = false;</span>
+    private String busqueda;
+    private String generoBusqueda;
+    private MovieDAO dao;
+
+<span class="fc" id="L48">    public MovieBean() {</span>
+<span class="fc" id="L49">        this.dao = new MovieDAO();</span>
+<span class="fc" id="L50">    }</span>
+
+<span class="fc" id="L52">    public MovieBean(MovieDAO dao) {</span>
+<span class="fc" id="L53">        this.dao = dao;</span>
+<span class="fc" id="L54">    }</span>
+
+    @PostConstruct
+    public void init() {
+<span class="fc" id="L58">        movies = dao.findAll();</span>
+<span class="fc" id="L59">    }</span>
+
+    // Usa el PATRON STRATEGY internamente
+    public List&lt;Movie&gt; ejecutarBusqueda(String criterio) {
+<span class="fc bfc" id="L63" title="All 4 branches covered.">        if (criterio != null &amp;&amp; !criterio.isEmpty()) {</span>
+<span class="fc" id="L64">            BusquedaStrategy estrategia = new BusquedaPorTitulo();</span>
+<span class="fc" id="L65">            return estrategia.buscar(criterio);</span>
+        }
+<span class="fc" id="L67">        return dao.findAll();</span>
+    }
+
+    // Usa el PATRON STRATEGY internamente
+    public List&lt;Movie&gt; ejecutarFiltroGenero(String genero) {
+<span class="fc bfc" id="L72" title="All 4 branches covered.">        if (genero != null &amp;&amp; !genero.isEmpty()) {</span>
+<span class="fc" id="L73">            BusquedaStrategy estrategia = new BusquedaPorGenero();</span>
+<span class="fc" id="L74">            return estrategia.buscar(genero);</span>
+        }
+<span class="fc" id="L76">        return dao.findAll();</span>
+    }
+
+    public void guardarMovie(Movie movie) {
+<span class="fc" id="L80">        dao.save(movie);</span>
+<span class="fc" id="L81">        this.movie = new Movie();</span>
+<span class="fc" id="L82">        movies = dao.findAll();</span>
+<span class="fc" id="L83">    }</span>
+
+    public void eliminarMovie(Long id) {
+<span class="fc" id="L86">        dao.delete(id);</span>
+<span class="fc" id="L87">        movies = dao.findAll();</span>
+<span class="fc" id="L88">    }</span>
+
+    public void actualizarMovie(Movie movie) {
+<span class="fc" id="L91">        dao.update(movie);</span>
+<span class="fc" id="L92">        this.movie = new Movie();</span>
+<span class="fc" id="L93">        editing = false;</span>
+<span class="fc" id="L94">        movies = dao.findAll();</span>
+<span class="fc" id="L95">    }</span>
+
+    public String getMensajeGuardado(Movie movie) {
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        return movie.getTitulo() != null ? movie.getTitulo() : &quot;&quot;;</span>
+    }
+
+    public String getMensajeActualizado(Movie movie) {
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        return movie.getTitulo() != null ? movie.getTitulo() : &quot;&quot;;</span>
+    }
+
+    public FacesMessage crearMensajeGuardado(String titulo) {
+<span class="fc" id="L106">        return new FacesMessage(FacesMessage.SEVERITY_INFO, &quot;Película guardada&quot;, titulo);</span>
+    }
+
+    public FacesMessage crearMensajeActualizado(String titulo) {
+<span class="fc" id="L110">        return new FacesMessage(FacesMessage.SEVERITY_INFO, &quot;Película actualizada&quot;, titulo);</span>
+    }
+
+    public FacesMessage crearMensajeEliminado(String etiqueta) {
+<span class="fc" id="L114">        return new FacesMessage(FacesMessage.SEVERITY_WARN, etiqueta, null);</span>
+    }
+
+    public void save() {
+<span class="nc" id="L118">        guardarMovie(movie);</span>
+<span class="nc" id="L119">        FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L120">                .addMessage(null, crearMensajeGuardado(movie.getTitulo()));</span>
+<span class="nc" id="L121">    }</span>
+
+    public void deleteMovie(Long id) {
+<span class="nc" id="L124">        eliminarMovie(id);</span>
+<span class="nc" id="L125">        String mensaje = FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L126">                .getApplication()</span>
+<span class="nc" id="L127">                .getResourceBundle(FacesContext.getCurrentInstance(), &quot;msgs&quot;)</span>
+<span class="nc" id="L128">                .getString(&quot;app.anuncio.eliminacion&quot;);</span>
+<span class="nc" id="L129">        FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L130">                .addMessage(null, crearMensajeEliminado(mensaje));</span>
+<span class="nc" id="L131">    }</span>
+
+    public void updateMovie() {
+<span class="nc" id="L134">        actualizarMovie(movie);</span>
+<span class="nc" id="L135">        FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L136">                .addMessage(null, crearMensajeActualizado(movie.getTitulo()));</span>
+<span class="nc" id="L137">    }</span>
+
+    // PATRON STRATEGY: selecciona estrategia de búsqueda por título
+    public void buscar() {
+<span class="fc" id="L141">        movies = ejecutarBusqueda(busqueda);</span>
+<span class="fc" id="L142">    }</span>
+
+    // PATRON STRATEGY: selecciona estrategia de búsqueda por género
+    public void filtrarGenero() {
+<span class="fc" id="L146">        movies = ejecutarFiltroGenero(generoBusqueda);</span>
+<span class="fc" id="L147">    }</span>
+
+    public void editMovie(Movie movie) {
+<span class="fc" id="L150">        this.movie = movie;</span>
+<span class="fc" id="L151">        editing = true;</span>
+<span class="fc" id="L152">    }</span>
+
+    public boolean isEditing() {
+<span class="fc" id="L155">        return editing;</span>
+    }
+
+    public void setEditing(boolean editing) {
+<span class="fc" id="L159">        this.editing = editing;</span>
+<span class="fc" id="L160">    }</span>
+
+    public Movie getMovie() {
+<span class="fc" id="L163">        return movie;</span>
+    }
+
+    public void setMovie(Movie movie) {
+<span class="fc" id="L167">        this.movie = movie;</span>
+<span class="fc" id="L168">    }</span>
+
+    public List&lt;Movie&gt; getMovies() {
+<span class="fc" id="L171">        return movies;</span>
+    }
+
+    public String getBusqueda() {
+<span class="fc" id="L175">        return busqueda;</span>
+    }
+
+    public void setBusqueda(String busqueda) {
+<span class="fc" id="L179">        this.busqueda = busqueda;</span>
+<span class="fc" id="L180">    }</span>
+
+    public String getGeneroBusqueda() {
+<span class="fc" id="L183">        return generoBusqueda;</span>
+    }
+
+    public void setGeneroBusqueda(String generoBusqueda) {
+<span class="fc" id="L187">        this.generoBusqueda = generoBusqueda;</span>
+<span class="fc" id="L188">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

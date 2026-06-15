@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+    <head><title>CineVerse</title></head>
+
+    <ui:composition template="/WEB-INF/template.xhtml">
+
+        <ui:define name="titulo">#{msgs['app.perfil.titulo']} - CineVerse</ui:define>
+
+        <ui:define name="navbar">
+            <div class="navbar">
+                🎬 CineVerse
+                <span style="margin-left:20px;">#{sesionBean.usuario.username}</span>
+                <span style="float:right;">
+                    <a href="peliculas.xhtml" style="color:white; margin-right:20px;">
+                        #{msgs['app.perfil.catalogo']}
+                    </a>
+                </span>
+            </div>
+        </ui:define>
+
+        <ui:define name="contenido">
+
+            <f:metadata>
+                <f:viewAction action="#{seguridadBean.verificarSesion()}"/>
+            </f:metadata>
+
+            <div class="container">
+                <h1>#{msgs['app.perfil.titulo']}</h1>
+                <p:tabView>
+
+                    <p:tab title="❤️ #{msgs['app.perfil.favoritas']}">
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <ui:repeat value="#{perfilBean.favoritas}" var="um">
+                                <div class="movie-card">
+                                    <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none; color:white;">
+                                        <f:param name="id" value="#{um.pelicula.id}"/>
+                                        <img src="#{um.pelicula.imagenUrl}" class="movie-image"/>
+                                        <div class="movie-title">#{um.pelicula.titulo}</div>
+                                    </h:link>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </p:tab>
+
+                    <p:tab title="👍 #{msgs['app.perfil.likes']}">
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <ui:repeat value="#{perfilBean.likes}" var="um">
+                                <div class="movie-card">
+                                    <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none; color:white;">
+                                        <f:param name="id" value="#{um.pelicula.id}"/>
+                                        <img src="#{um.pelicula.imagenUrl}" class="movie-image"/>
+                                        <div class="movie-title">#{um.pelicula.titulo}</div>
+                                    </h:link>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </p:tab>
+
+                    <p:tab title="👎 #{msgs['app.perfil.dislikes']}">
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <ui:repeat value="#{perfilBean.dislikes}" var="um">
+                                <div class="movie-card">
+                                    <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none; color:white;">
+                                        <f:param name="id" value="#{um.pelicula.id}"/>
+                                        <img src="#{um.pelicula.imagenUrl}" class="movie-image"/>
+                                        <div class="movie-title">#{um.pelicula.titulo}</div>
+                                    </h:link>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </p:tab>
+
+                    <p:tab title="✅ #{msgs['app.perfil.vistas']}">
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <ui:repeat value="#{perfilBean.vistas}" var="um">
+                                <div class="movie-card">
+                                    <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none; color:white;">
+                                        <f:param name="id" value="#{um.pelicula.id}"/>
+                                        <img src="#{um.pelicula.imagenUrl}" class="movie-image"/>
+                                        <div class="movie-title">#{um.pelicula.titulo}</div>
+                                    </h:link>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </p:tab>
+
+                    <p:tab title="🔖 #{msgs['app.perfil.watchlist']}">
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <ui:repeat value="#{perfilBean.watchlist}" var="um">
+                                <div class="movie-card">
+                                    <h:link outcome="MostrarPeli.xhtml" style="text-decoration:none; color:white;">
+                                        <f:param name="id" value="#{um.pelicula.id}"/>
+                                        <img src="#{um.pelicula.imagenUrl}" class="movie-image"/>
+                                        <div class="movie-title">#{um.pelicula.titulo}</div>
+                                    </h:link>
+                                </div>
+                            </ui:repeat>
+                        </div>
+                    </p:tab>
+
+                </p:tabView>
+            </div>
+        </ui:define>
+
+    </ui:composition>
+</html>

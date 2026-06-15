@@ -1,0 +1,9 @@
+{
+  "excludedFiles": [
+    "target/**",
+    "target/**/*",
+    "**/target/**",
+    "**/target/**/*",
+    "**/*.html"
+  ]
+}

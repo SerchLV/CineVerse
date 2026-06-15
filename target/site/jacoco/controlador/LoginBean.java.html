@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">LoginBean.java</span></div><h1>LoginBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import dao.LoginDAO;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import modelo.Usuario;
+import org.mindrot.jbcrypt.BCrypt;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import java.io.Serializable;
+import java.util.ResourceBundle;
+
+@Named
+@ViewScoped
+public class LoginBean implements Serializable {
+
+    private String username;
+    private String password;
+
+    @Inject
+    private SesionBean sesionBean;
+    private LoginDAO loginDAO;
+
+<span class="fc" id="L25">    public LoginBean() {</span>
+<span class="fc" id="L26">        this.loginDAO = new LoginDAO();</span>
+<span class="fc" id="L27">    }</span>
+
+<span class="fc" id="L29">    public LoginBean(LoginDAO loginDAO, SesionBean sesionBean) {</span>
+<span class="fc" id="L30">        this.loginDAO = loginDAO;</span>
+<span class="fc" id="L31">        this.sesionBean = sesionBean;</span>
+<span class="fc" id="L32">    }</span>
+
+    public Usuario autenticar(String username, String password) {
+<span class="fc" id="L35">        Usuario user = loginDAO.buscarPorUsername(username);</span>
+<span class="fc bfc" id="L36" title="All 4 branches covered.">        if (user != null &amp;&amp; BCrypt.checkpw(password, user.getPassword())) {</span>
+<span class="fc" id="L37">            return user;</span>
+        }
+<span class="fc" id="L39">        return null;</span>
+    }
+
+    public boolean verificarPassword(String raw, String hashed) {
+<span class="fc" id="L43">        return BCrypt.checkpw(raw, hashed);</span>
+    }
+
+    public String procesarLogin(String username, String password) {
+<span class="fc" id="L47">        Usuario user = autenticar(username, password);</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (user != null) {</span>
+<span class="fc" id="L49">            sesionBean.setUsuario(user);</span>
+<span class="fc" id="L50">            return &quot;peliculas.xhtml?faces-redirect=true&quot;;</span>
+        }
+<span class="fc" id="L52">        return null;</span>
+    }
+
+    public FacesMessage crearMensajeBienvenido(String usuario, String titulo) {
+<span class="fc" id="L56">        return new FacesMessage(FacesMessage.SEVERITY_INFO, titulo, usuario);</span>
+    }
+
+    public FacesMessage crearMensajeLoginError(String titulo, String detalle) {
+<span class="fc" id="L60">        return new FacesMessage(FacesMessage.SEVERITY_ERROR, titulo, detalle);</span>
+    }
+
+    public String ejecutarLogin(FacesContext fc, String bienvenido, String errorTitulo, String errorMsg) {
+<span class="fc" id="L64">        String destino = procesarLogin(username, password);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (destino != null) {</span>
+<span class="fc" id="L66">            fc.addMessage(null, crearMensajeBienvenido(username, bienvenido));</span>
+<span class="fc" id="L67">            return destino;</span>
+        }
+<span class="fc" id="L69">        fc.addMessage(null, crearMensajeLoginError(errorTitulo, errorMsg));</span>
+<span class="fc" id="L70">        return null;</span>
+    }
+
+    public String login() {
+<span class="nc" id="L74">        FacesContext fc = FacesContext.getCurrentInstance();</span>
+<span class="nc" id="L75">        ResourceBundle bundle = fc.getApplication().getResourceBundle(fc, &quot;msgs&quot;);</span>
+<span class="nc" id="L76">        return ejecutarLogin(</span>
+                fc,
+<span class="nc" id="L78">                bundle.getString(&quot;app.login.bienvenido&quot;),</span>
+<span class="nc" id="L79">                bundle.getString(&quot;app.login.error.titulo&quot;),</span>
+<span class="nc" id="L80">                bundle.getString(&quot;app.login.errorMsg&quot;));</span>
+    }
+
+    public String getUsername() {
+<span class="fc" id="L84">        return username;</span>
+    }
+
+    public void setUsername(String username) {
+<span class="fc" id="L88">        this.username = username;</span>
+<span class="fc" id="L89">    }</span>
+
+    public String getPassword() {
+<span class="fc" id="L92">        return password;</span>
+    }
+
+    public void setPassword(String password) {
+<span class="fc" id="L96">        this.password = password;</span>
+<span class="fc" id="L97">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SeguridadBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">SeguridadBean.java</span></div><h1>SeguridadBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+import java.io.IOException;
+import java.io.Serializable;
+
+@Named
+@RequestScoped
+public class SeguridadBean implements Serializable {
+
+    @Inject
+    private SesionBean sesionBean;
+
+<span class="fc" id="L18">    public SeguridadBean() {</span>
+<span class="fc" id="L19">    }</span>
+
+<span class="fc" id="L21">    public SeguridadBean(SesionBean sesionBean) {</span>
+<span class="fc" id="L22">        this.sesionBean = sesionBean;</span>
+<span class="fc" id="L23">    }</span>
+
+    public boolean necesitaRedireccion() {
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        return !sesionBean.isLoggedIn();</span>
+    }
+
+    public void verificarSesion() throws IOException {
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        if (necesitaRedireccion()) {</span>
+<span class="nc" id="L31">            FacesContext.getCurrentInstance()</span>
+<span class="nc" id="L32">                    .getExternalContext()</span>
+<span class="nc" id="L33">                    .redirect(&quot;login.xhtml&quot;);</span>
+        }
+<span class="fc" id="L35">    }</span>
+
+    public String obtenerUrlRedireccion() {
+<span class="fc" id="L38">        return &quot;login.xhtml&quot;;</span>
+    }
+
+    public boolean sesionActiva() {
+<span class="fc" id="L42">        return sesionBean.isLoggedIn();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

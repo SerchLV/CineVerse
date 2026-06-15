@@ -1,0 +1,17 @@
+controlador\SesionBeanTest.class
+controlador\IdiomaBeanTest.class
+controlador\PerfilBeanTest.class
+util\JPAUtilTest.class
+dao\UserMovieDAOTest.class
+controlador\LoginBeanTest.class
+dao\LoginDAOTest.class
+dao\UsuarioDAOTest.class
+modelo\UserMovieTest.class
+controlador\MostrarPeliBeanTest.class
+dao\MovieDAOTest.class
+modelo\MovieTest.class
+controlador\MovieBeanTest.class
+controlador\UserMovieBeanTest.class
+controlador\RegistroBeanTest.class
+controlador\SeguridadBeanTest.class
+modelo\UsuarioTest.class

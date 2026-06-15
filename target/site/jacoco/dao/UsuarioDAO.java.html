@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">UsuarioDAO.java</span></div><h1>UsuarioDAO.java</h1><pre class="source lang-java linenums">package dao;
+
+import jakarta.persistence.EntityManager;
+import modelo.Usuario;
+import util.JPAUtil;
+
+public class UsuarioDAO {
+
+    private EntityManager emInyectado;
+
+<span class="fc" id="L11">    public UsuarioDAO() {</span>
+<span class="fc" id="L12">    }</span>
+
+<span class="fc" id="L14">    public UsuarioDAO(EntityManager em) {</span>
+<span class="fc" id="L15">        this.emInyectado = em;</span>
+<span class="fc" id="L16">    }</span>
+
+    private EntityManager getEM() {
+<span class="pc bpc" id="L19" title="1 of 2 branches missed.">        return emInyectado != null ? emInyectado : JPAUtil.getEntityManager();</span>
+    }
+
+    public void save(Usuario usuario) {
+
+<span class="fc" id="L24">        EntityManager em = getEM();</span>
+
+        try {
+
+<span class="fc" id="L28">            em.getTransaction().begin();</span>
+
+<span class="fc" id="L30">            em.persist(usuario);</span>
+
+<span class="fc" id="L32">            em.getTransaction().commit();</span>
+
+        } finally {
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">            if (emInyectado == null) {</span>
+<span class="nc" id="L36">                em.close();</span>
+            }
+        }
+<span class="fc" id="L39">    }</span>
+
+    public Usuario findById(Long id) {
+
+<span class="fc" id="L43">        EntityManager em = getEM();</span>
+
+        try {
+
+<span class="fc" id="L47">            return em.find(Usuario.class, id);</span>
+
+        } finally {
+
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">            if (emInyectado == null) {</span>
+<span class="nc" id="L52">                em.close();</span>
+            }
+        }
+    }
+
+    public Usuario buscarPorUsername(String username) {
+
+<span class="fc" id="L59">        EntityManager em = getEM();</span>
+
+        try {
+
+<span class="fc" id="L63">            return em.createQuery(</span>
+                    &quot;SELECT u FROM Usuario u WHERE u.username = :username&quot;,
+                    Usuario.class)
+<span class="fc" id="L66">                    .setParameter(&quot;username&quot;, username)</span>
+<span class="fc" id="L67">                    .getSingleResult();</span>
+
+<span class="fc" id="L69">        } catch (Exception e) {</span>
+
+<span class="fc" id="L71">            return null;</span>
+
+        } finally {
+
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            if (emInyectado == null) {</span>
+<span class="nc" id="L76">                em.close();</span>
+            }
+        }
+    }
+
+    public Usuario buscarPorEmail(String email) {
+
+<span class="fc" id="L83">        EntityManager em = getEM();</span>
+
+        try {
+
+<span class="fc" id="L87">            return em.createQuery(</span>
+                    &quot;SELECT u FROM Usuario u WHERE u.email = :email&quot;,
+                    Usuario.class)
+<span class="fc" id="L90">                    .setParameter(&quot;email&quot;, email)</span>
+<span class="fc" id="L91">                    .getSingleResult();</span>
+
+<span class="fc" id="L93">        } catch (Exception e) {</span>
+
+<span class="fc" id="L95">            return null;</span>
+
+        } finally {
+
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">            if (emInyectado == null) {</span>
+<span class="nc" id="L100">                em.close();</span>
+            }
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

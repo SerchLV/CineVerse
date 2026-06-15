@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IdiomaBean.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CineVerse</a> &gt; <a href="index.source.html" class="el_package">controlador</a> &gt; <span class="el_source">IdiomaBean.java</span></div><h1>IdiomaBean.java</h1><pre class="source lang-java linenums">package controlador;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.inject.Named;
+import java.io.Serializable;
+import java.util.Locale;
+
+@Named
+@SessionScoped
+<span class="fc" id="L12">public class IdiomaBean implements Serializable {</span>
+
+<span class="fc" id="L14">    private String idioma = &quot;es&quot;;</span>
+
+    @PostConstruct
+    public void init() {
+<span class="nc" id="L18">        aplicarLocale();</span>
+<span class="nc" id="L19">    }</span>
+
+    public void initConContexto(FacesContext fc) {
+<span class="fc" id="L22">        aplicarLocaleConContexto(fc);</span>
+<span class="fc" id="L23">    }</span>
+
+    public void cambiarIdioma(String nuevoIdioma) {
+<span class="nc" id="L26">        cambiarIdiomaConContexto(nuevoIdioma, FacesContext.getCurrentInstance());</span>
+<span class="nc" id="L27">    }</span>
+
+    public void setIdiomaInterno(String idioma) {
+<span class="fc" id="L30">        this.idioma = idioma;</span>
+<span class="fc" id="L31">    }</span>
+
+    public String aplicarLocaleConContexto(FacesContext fc) {
+<span class="fc bfc" id="L34" title="All 4 branches covered.">        if (fc != null &amp;&amp; fc.getViewRoot() != null) {</span>
+<span class="fc" id="L35">            fc.getViewRoot().setLocale(new Locale(idioma));</span>
+        }
+<span class="fc" id="L37">        return null;</span>
+    }
+
+    public String aplicarLocale() {
+<span class="nc" id="L41">        return aplicarLocaleConContexto(FacesContext.getCurrentInstance());</span>
+    }
+
+    public void cambiarIdiomaConContexto(String nuevoIdioma, FacesContext fc) {
+<span class="fc" id="L45">        this.idioma = nuevoIdioma;</span>
+<span class="fc" id="L46">        aplicarLocaleConContexto(fc);</span>
+<span class="fc" id="L47">    }</span>
+
+    public String getIdioma() {
+<span class="fc" id="L50">        return idioma;</span>
+    }
+
+    public String getIdiomaActual() {
+<span class="fc" id="L54">        return getIdioma();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

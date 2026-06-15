@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="#{idiomaBean.idioma}">
+
+    <head><title>CineVerse</title></head>
+
+    <ui:composition template="/WEB-INF/template.xhtml">
+
+        <ui:define name="titulo">CineVerse - Login</ui:define>
+
+        <ui:define name="estilos">
+            <style>
+                .login-box{
+                    width:400px;
+                    margin:80px auto;
+                    background:#1f1f1f;
+                    padding:40px;
+                    border-radius:10px;
+                }
+                .login-box h1{
+                    color:red;
+                    text-align:center;
+                }
+                .campo{
+                    margin-bottom:20px;
+                }
+            </style>
+        </ui:define>
+
+        <ui:define name="navbar">
+            <div class="navbar">
+                CineVerse
+            </div>
+        </ui:define>
+
+        <ui:define name="contenido">
+            <div class="login-box">
+
+                <h1>#{msgs['app.login.titulo']}</h1>
+
+                <p:messages showDetail="true"/>
+
+                <h:form>
+
+                    <div class="campo">
+                        <p:inputText
+                            value="#{loginBean.username}"
+                            placeholder="#{msgs['app.login.usuario']}"
+                            style="width:100%"
+                            required="true"/>
+                    </div>
+
+                    <div class="campo">
+                        <p:password
+                            value="#{loginBean.password}"
+                            placeholder="#{msgs['app.login.password']}"
+                            style="width:100%"
+                            required="true"/>
+                    </div>
+
+                    <p:messages id="mensajes"
+                                showDetail="true"
+                                closable="true"/>
+
+                    <p:commandButton
+                        value="#{msgs['app.login.boton']}"
+                        action="#{loginBean.login()}"
+                        update="@form mensajes"
+                        styleClass="button"
+                        style="width:100%"/>
+
+                </h:form>
+
+            </div>
+        </ui:define>
+
+    </ui:composition>
+
+</html>
